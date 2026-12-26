@@ -1,9 +1,7 @@
-# darsyar
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="google-site-verification" content="fFPfTTYI-27Bs9HxdtrpOxUVBLpYgbGIpsr_3b5P7UU" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#7052df">
@@ -174,6 +172,7 @@ footer strong {
   <button onclick="showTool('exam',this)">📅 شمارش امتحان</button>
 </nav>
 
+<!-- ماشین حساب نمره -->
 <section id="grade" class="tool active">
   <div class="card">
     <h2>🧮 ماشین حساب نمره</h2>
@@ -194,6 +193,7 @@ footer strong {
   </div>
 </section>
 
+<!-- برنامه ریز -->
 <section id="planner" class="tool">
   <div class="card">
     <h2>📝 برنامه‌ریز درسی</h2>
@@ -210,6 +210,7 @@ footer strong {
   </div>
 </section>
 
+<!-- تایمر -->
 <section id="timerTool" class="tool">
   <div class="card">
     <h2>⏱ تایمر مطالعه</h2>
@@ -223,6 +224,7 @@ footer strong {
   </div>
 </section>
 
+<!-- امتحانات -->
 <section id="exam" class="tool">
   <div class="card">
     <h2>📅 شمارش معکوس امتحان</h2>
@@ -250,6 +252,7 @@ footer strong {
 
 <script>
 
+// تغییر ابزارها
 function showTool(id, button) {
   document.querySelectorAll('.tool').forEach(function(el) {
     el.classList.remove('active');
@@ -261,6 +264,7 @@ function showTool(id, button) {
   button.classList.add('active');
 }
 
+// ماشین حساب نمره
 function calculateGrade() {
   const grade = Number(document.getElementById('gradeInput').value);
   const weight = Number(document.getElementById('weightInput').value);
@@ -295,6 +299,7 @@ function calculateGrade() {
   }
 }
 
+// ذخیره برنامه درسی
 let tasks = [];
 try {
   tasks = JSON.parse(localStorage.getItem('darsyarTasks') || '[]');
@@ -355,6 +360,7 @@ function addTask() {
 
 renderTasks();
 
+// تایمر مطالعه
 let seconds = 25 * 60;
 let timerInterval = null;
 
@@ -394,6 +400,7 @@ function resetTimer() {
   updateTimer();
 }
 
+// شمارش معکوس امتحان
 function calculateExam() {
   const name = document.getElementById('examName').value.trim();
   const dateValue = document.getElementById('examDate').value;
